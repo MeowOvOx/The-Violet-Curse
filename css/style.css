@@ -330,5 +330,5 @@ body.lang-zh #roomname { letter-spacing: 6px; }
 body.lang-zh .book .t { font-size: 13px; letter-spacing: 2px; }
 
 /* new pixel-art assets: keep pixels square */
-.mframe canvas { width: 64px; }
+.mframe canvas { width: 72px; }
 .clockface { width: 242px; height: 242px; image-rendering: pixelated; }

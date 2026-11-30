@@ -224,7 +224,7 @@ const ZH = {
   // ── Envy ──
   'Read the letter in the frame': '阅读夹在画框里的信',
   '"Turn every glass until each reflection stands upright. Only then will the false faces show themselves."': '“转动每一面镜子，直到每个倒影都站正。只有那时，虚假的面孔才会现形。”',
-  '"The true me holds her rose on the left. Her eyes are violet, never red. And she smiles — only the jealous one frowns."': '“真正的我，玫瑰拿在左边。她的眼睛是紫色的，从不是红色。而且她在微笑——只有嫉妒的那个才会皱眉。”',
+  '"In the true reflection, the rose in my hair sits on the right. My eyes are violet, never red. And I wear no crown — only the proud one does."': '“真正的倒影里，我发间的玫瑰在右边。我的眼睛是紫色的，从不是红色。而且我没有戴王冠——只有傲慢的那个才会戴。”',
   'Written in my own hand… to myself?': '是我自己的笔迹……写给我自己的？',
   'Approach the great mirror': '走近巨大的镜子',
   'The Mirrors of Envy': '嫉妒之镜',

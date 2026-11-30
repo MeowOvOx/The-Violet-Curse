@@ -4,58 +4,51 @@
 //  32x48 frames · rows: down, left, right, up · cols: 4-frame walk cycle
 //  Drawn at 2x with no smoothing, so every art pixel stays a sharp 2x2 block.
 // ─────────────────────────────────────────────────────────────
-const PX = 2;
-const SPR_W = 32, SPR_H = 48;
+const PX = 1;                              // frames are drawn 1:1 (already game-sized)
+const SPR_W = EVELYN_META.w, SPR_H = EVELYN_META.h;
 const SPR_ROW = { down: 0, left: 1, right: 2, up: 3 };
-const SPR_FOOT = 46;                      // last row of the boot soles
+const SPR_FOOT = EVELYN_META.foot;        // last row of the boot soles
 const _spriteCache = {};
 
-// overlay colours for statue / mirror variants
 const VAR_COL = {
-  normal: { gold: '#f2cf6b', gem: '#9a4dff', rose: '#b24ee6', roseD: '#6a2bb0', leaf: '#4b3a6e', line: '#1b1029' },
-  stone:  { gold: '#e9e3f1', gem: '#c8c0d6', rose: '#dcd5e6', roseD: '#a79fb6', leaf: '#8f87a0', line: '#3a3446' }
+  normal: { gold: '#f2cf6b', goldD: '#a77a2c', gem: '#9a4dff', rose: '#8f4fe0', roseD: '#4b2290', roseL: '#c79cff' },
+  stone:  { gold: '#ece6f4', goldD: '#a89fb6', gem: '#cbc3d8', rose: '#d8d0e2', roseD: '#9c93ab', roseL: '#f2eef8' }
 };
 
 /**
- * One pose as an offscreen canvas (scaled 2x), cached.
+ * One pose as an offscreen canvas, cached.
  * frame: 0-3 walk cycle (0 = idle)
- * opts: palette ('normal'|'stone'), eye (hex, front only), crown, rose ('left'|'right'), frown
+ * opts: palette ('normal'|'stone'), eye ('red' -> red-eyed reflection), flip (mirror image),
+ *       crown, rose (a rose held at the chest)
  */
 function evelynCanvas(dir, frame, opts = {}) {
   const pal = opts.palette || 'normal';
-  const key = [dir, frame, pal, opts.eye || '', opts.crown ? 1 : 0, opts.rose || '', opts.frown ? 1 : 0].join('|');
+  const key = [dir, frame, pal, opts.eye || '', opts.crown ? 1 : 0, opts.rose ? 1 : 0, opts.flip ? 1 : 0].join('|');
   if (_spriteCache[key]) return _spriteCache[key];
-  const sheet = G.imgs[pal === 'stone' ? 'evelynStone' : 'evelyn'];
   const c = document.createElement('canvas');
   c.width = SPR_W * PX; c.height = SPR_H * PX;
   const g = c.getContext('2d');
   g.imageSmoothingEnabled = false;
+  const redEyes = opts.eye && dir === 'down' && (frame || 0) === 0 && pal === 'normal';
+  const sheet = G.imgs[redEyes ? 'evelynRed' : (pal === 'stone' ? 'evelynStone' : 'evelyn')];
   if (!sheet || !sheet.complete || !sheet.naturalWidth) return c; // not loaded yet: don't cache
-  g.drawImage(sheet, (frame % 4) * SPR_W, SPR_ROW[dir] * SPR_H, SPR_W, SPR_H, 0, 0, SPR_W * PX, SPR_H * PX);
+  if (opts.flip) { g.translate(c.width, 0); g.scale(-1, 1); }
+  if (redEyes) g.drawImage(sheet, 0, 0, SPR_W, SPR_H, 0, 0, SPR_W * PX, SPR_H * PX);
+  else g.drawImage(sheet, (frame % 4) * SPR_W, SPR_ROW[dir] * SPR_H, SPR_W, SPR_H, 0, 0, SPR_W * PX, SPR_H * PX);
+  g.setTransform(1, 0, 0, 1, 0, 0);
   const col = VAR_COL[pal];
-  const px = (x, y, color) => { g.fillStyle = color; g.fillRect(x * PX, y * PX, PX, PX); };
-  if (dir === 'down') {
-    if (opts.eye) {                                     // recolour both eyes
-      const dark = '#4a0816', mid = opts.eye, light = '#ff9aa8';
-      [11, 18].forEach(ex => {
-        px(ex, 13, dark); px(ex + 2, 13, mid);
-        px(ex, 14, dark); px(ex + 1, 14, mid); px(ex + 2, 14, light);
-        px(ex, 15, dark); px(ex + 1, 15, dark); px(ex + 2, 15, mid);
-      });
-    }
-    if (opts.frown) { px(15, 16, col.line); px(16, 16, col.line); px(14, 17, col.line); px(17, 17, col.line); }
+  const px = (x, y, color, w = 1, h = 1) => { g.fillStyle = color; g.fillRect(x * PX, y * PX, w * PX, h * PX); };
+  if (opts.crown) {                                       // small gold crown on top of the head
+    const x0 = EVELYN_META.cx - 7, y0 = Math.max(1, EVELYN_META.headTop - 2);
+    px(x0, y0 + 3, col.goldD, 15, 3); px(x0 + 1, y0 + 3, col.gold, 13, 2);
+    [0, 4, 7, 10, 14].forEach(dx => { px(x0 + dx, y0, col.gold, 1, 3); });
+    px(x0 + 7, y0 - 1, col.gold);
+    px(x0 + 6, y0 + 3, col.gem, 3, 2);
   }
-  if (opts.crown) {                                      // small gold crown on the crown of the head
-    const y0 = dir === 'down' || dir === 'up' ? 1 : 1;
-    for (let x = 12; x <= 19; x++) px(x, y0 + 1, col.gold);
-    [12, 15, 16, 19].forEach(x => px(x, y0, col.gold));
-    px(15, y0 + 1, col.gem); px(16, y0 + 1, col.gem);
-  }
-  if (opts.rose && dir === 'down') {                     // a rose held in one hand
-    const hx = opts.rose === 'left' ? 9 : 20;
-    px(hx, 26, col.rose); px(hx + 1, 26, col.rose); px(hx + 2, 26, col.roseD);
-    px(hx, 27, col.roseD); px(hx + 1, 27, col.rose); px(hx + 2, 27, col.rose);
-    px(hx + 1, 28, col.leaf);
+  if (opts.rose && dir === 'down') {                       // a rose held close to the heart
+    const [rx, ry] = EVELYN_META.chest;
+    px(rx - 3, ry, col.roseD, 7, 5); px(rx - 2, ry - 1, col.rose, 5, 5); px(rx - 1, ry, col.roseL, 2, 2);
+    px(rx, ry + 2, col.roseD); px(rx + 1, ry + 1, col.roseD);
   }
   _spriteCache[key] = c;
   return c;
@@ -67,7 +60,7 @@ function drawEvelyn(ctx, x, y, dir, frame, opts = {}) {
   if (!opts.noShadow) {
     ctx.save();
     ctx.fillStyle = 'rgba(8,2,18,0.45)';
-    ctx.beginPath(); ctx.ellipse(x, y - 1, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y - 1, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
   ctx.save();
@@ -80,25 +73,25 @@ function drawEvelyn(ctx, x, y, dir, frame, opts = {}) {
 const ROSE_W = 26, ROSE_H = 32;
 function drawRose(ctx, x, y, idx, t, lit) {
   const img = G.imgs.roses;
-  const glowCol = ['#5a7bff', '#ffd45a', '#ff4a60', '#ff9fd0', '#f3efff'][idx];
-  const pulse = lit ? 1 : 0.5 + 0.25 * Math.sin(t * 3 + x);
+  const glowCol = ['#6f8cff', '#ffd45a', '#ff5a6e', '#ffa8d6', '#f3efff'][idx];
+  const pulse = lit ? 1 : 0.6 + 0.2 * Math.sin(t * 2.5 + x);
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const gr = ctx.createRadialGradient(x, y, 2, x, y, lit ? 56 : 34);
-  gr.addColorStop(0, hexA(glowCol, (lit ? 0.75 : 0.45) * pulse)); gr.addColorStop(1, hexA(glowCol, 0));
-  ctx.fillStyle = gr; ctx.fillRect(x - 60, y - 60, 120, 120);
+  const gr = ctx.createRadialGradient(x, y, 1, x, y, lit ? 30 : 16);
+  gr.addColorStop(0, hexA(glowCol, (lit ? 0.5 : 0.18) * pulse)); gr.addColorStop(1, hexA(glowCol, 0));
+  ctx.fillStyle = gr; ctx.fillRect(x - 32, y - 32, 64, 64);
   ctx.restore();
   if (!img || !img.complete) return;
   ctx.save();
   ctx.imageSmoothingEnabled = false;
-  if (!lit) ctx.globalAlpha = 0.9;
-  // bloom centre sits at (x, y)
-  ctx.drawImage(img, idx * ROSE_W, 0, ROSE_W, ROSE_H, Math.round(x - ROSE_W), Math.round(y - 20), ROSE_W * 2, ROSE_H * 2);
+  ctx.globalAlpha = lit ? 1 : 0.82;                        // unlit roses sit quietly in the bush
+  // drawn 1:1 so they match the size of the roses painted in the room; bloom centre at (x, y)
+  ctx.drawImage(img, idx * ROSE_W, 0, ROSE_W, ROSE_H, Math.round(x - ROSE_W / 2), Math.round(y - 11), ROSE_W, ROSE_H);
   ctx.restore();
-  if (lit) {                                              // twinkle
-    const s = 2 + Math.round(1.5 * Math.sin(t * 6 + x));
-    ctx.fillStyle = 'rgba(255,248,225,0.9)';
-    ctx.fillRect(x + 12, y - 22 - s, 2, 4 + 2 * s); ctx.fillRect(x + 11 - s, y - 21, 4 + 2 * s, 2);
+  if (lit) {                                              // small twinkle
+    const s = Math.round(1 + Math.sin(t * 6 + x));
+    ctx.fillStyle = 'rgba(255,248,225,0.85)';
+    ctx.fillRect(x + 7, y - 13 - s, 1, 3 + 2 * s); ctx.fillRect(x + 6 - s, y - 12, 3 + 2 * s, 1);
   }
 }
 

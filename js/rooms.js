@@ -610,10 +610,10 @@ defineRoom({
 //  ROOM 3 · ENVY — THE GALLERY OF REFLECTIONS
 // ═════════════════════════════════════════════════════════════
 const ENVY_MIRRORS = [
-  { id: 'B', opts: { rose: 'right', eye: '#7b34d6' } },
-  { id: 'D', opts: { rose: 'left', eye: '#7b34d6' }, truth: true },
-  { id: 'A', opts: { rose: 'left', eye: '#d0283c' } },
-  { id: 'C', opts: { rose: 'left', eye: '#7b34d6', frown: true } }
+  { id: 'B', opts: { flip: true } },              // rose on the wrong side
+  { id: 'D', opts: {}, truth: true },
+  { id: 'A', opts: { eye: 'red' } },              // red eyes
+  { id: 'C', opts: { crown: true } }              // wears a crown
 ];
 defineRoom({
   id: 'envy', name: 'Envy — The Gallery of Reflections', img: 'envy',
@@ -635,7 +635,7 @@ defineRoom({
       async act() {
         setF('envy.letter');
         await say({ who: 'Letter', text: '"Turn every glass until each reflection stands upright. Only then will the false faces show themselves."' },
-          { who: 'Letter', text: '"The true me holds her rose on the left. Her eyes are violet, never red. And she smiles — only the jealous one frowns."' },
+          { who: 'Letter', text: '"In the true reflection, the rose in my hair sits on the right. My eyes are violet, never red. And I wear no crown — only the proud one does."' },
           'Written in my own hand… to myself?');
       }
     },
@@ -821,7 +821,7 @@ defineRoom({
 //  ROOM 5 · LUST — THE VIOLET CONSERVATORY
 // ═════════════════════════════════════════════════════════════
 const FLOWERS = [
-  { id: 'white', name: 'white rose', rose: 4, color: '#f3efff', x: 178, y: 330, ix: 195, iy: 330 },
+  { id: 'white', name: 'white rose', rose: 4, color: '#f3efff', x: 152, y: 236, ix: 192, iy: 318 },
   { id: 'crimson', name: 'red rose', rose: 2, color: '#ff3d5e', x: 612, y: 228, ix: 628, iy: 292 },
   { id: 'pink', name: 'pink rose', rose: 3, color: '#ffa8dc', x: 362, y: 228, ix: 322, iy: 295 },
   { id: 'gold', name: 'yellow rose', rose: 1, color: '#ffd45a', x: 395, y: 468, ix: 450, iy: 490 },
@@ -930,7 +930,7 @@ defineRoom({
       }
     },
     {
-      id: 'vanity', x: 72, y: 232, ix: 160, iy: 330, r: 62, label: 'Look into the vanity mirror',
+      id: 'vanity', x: 72, y: 232, ix: 132, iy: 346, r: 50, label: 'Look into the vanity mirror',
       async act() {
         setF('lust.mirror');
         await say('*Words are written across the glass in faded rouge:',

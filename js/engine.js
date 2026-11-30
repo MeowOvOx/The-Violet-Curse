@@ -458,7 +458,7 @@ function drawPrompt() {
   ctx.save();
   ctx.font = '16px "Pixelify Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif';
   const tw = ctx.measureText(label).width;
-  const w = tw + 44, x = Math.max(6, Math.min(W - w - 6, G.player.x - w / 2)), y = G.player.y - 118;
+  const w = tw + 44, x = Math.max(6, Math.min(W - w - 6, G.player.x - w / 2)), y = G.player.y - 134;
   ctx.fillStyle = 'rgba(18,8,34,0.88)'; ctx.strokeStyle = '#c89bff'; ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, 28, 6); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f2cf6b'; roundRect(ctx, x + 6, y + 5, 20, 18, 3); ctx.fill();

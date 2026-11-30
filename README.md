@@ -62,7 +62,7 @@ js/touch.js       phone and tablet controls
 js/main.js        boot, title screen, opening sequence, victory screen
 assets/rooms/     room backgrounds (r0–r11)
 assets/sprites/   pixel art: Evelyn sheet (+ stone version, single frames), roses, clock parts
-tools/            asset generators: gen_sprites.py (Evelyn), gen_ref_assets.py (roses & clock from tools/ref/)
+tools/            asset generators: gen_evelyn_from_ref.py (Evelyn), gen_ref_assets.py (roses & clock), sources in tools/ref/
 assets/evelyn.png dialogue portrait
 ```
 
