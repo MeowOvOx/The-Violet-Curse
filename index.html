@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#07030e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>The Violet Curse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <div id="stage">
@@ -84,9 +87,18 @@
     <div id="loading">Loading the castle…</div>
   </div>
 
-  <script src="js/sprites.js?v=3"></script>
-  <script src="js/engine.js?v=3"></script>
-  <script src="js/rooms.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <!-- touch controls (shown on touch devices only) -->
+  <div id="touch">
+    <div id="pad"><div class="arrow up">▲</div><div class="arrow down">▼</div><div class="arrow left">◀</div><div class="arrow right">▶</div><div id="knob"></div></div>
+    <button id="actbtn" aria-label="Interact">E</button>
+  </div>
+  <div id="rotate-tip">↻ Turn your phone sideways for a bigger view</div>
+  <button id="fsbtn" aria-label="Fullscreen">⛶</button>
+
+  <script src="js/sprites.js?v=5"></script>
+  <script src="js/engine.js?v=5"></script>
+  <script src="js/rooms.js?v=5"></script>
+  <script src="js/touch.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

@@ -218,7 +218,7 @@ function panel({ title, build, cls = '', closable = true }) {
       setTimeout(() => resolve(v), 120);
     };
     if (closable) {
-      const x = btn('Step away  [Esc]', () => close(null), 'ghost'); x.classList.add('p-close');
+      const x = btn(document.body.classList.contains('touch') ? 'Step away' : 'Step away  [Esc]', () => close(null), 'ghost'); x.classList.add('p-close');
       box.appendChild(x);
     }
     G.panelOpen = true; G.closePanel = close;
@@ -532,9 +532,17 @@ function renderHUD() {
 
 // ── Scale the fixed 960×540 stage to the window ─────────────
 function fit() {
-  const s = Math.min(innerWidth / W, innerHeight / H);
   const st = $('stage');
+  const touch = document.body.classList.contains('touch');
+  const portrait = innerHeight > innerWidth;
+  document.body.classList.toggle('portrait', touch && portrait);
+  // on a phone held upright, the controls get their own strip under the game
+  const ctrlH = touch && portrait ? Math.min(300, Math.max(200, innerHeight * 0.38)) : 0;
+  const availH = innerHeight - ctrlH;
+  const s = Math.min(innerWidth / W, availH / H);
+  st.style.top = ctrlH ? `${Math.max((availH - H * s) / 2, 0) + H * s / 2}px` : '50%';
   st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  document.documentElement.style.setProperty('--ctrl-h', ctrlH + 'px');
 }
 addEventListener('resize', fit);
 

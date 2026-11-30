@@ -13,6 +13,8 @@ Evelyn wakes before an ancient castle drowned in violet light, with no memory of
 | Continue dialogue | `E`, `Space`, `Enter` or mouse click |
 | Close a puzzle panel | `Esc` |
 
+**On phones and tablets** an on-screen pad and a gold **E** button appear: drag the pad to move, tap **E** to interact, and tap the screen to continue dialogue. Landscape gives the biggest view; in portrait the controls sit below the game. On Android, the ⛶ button switches to fullscreen. Add `?touch` to the URL to force touch controls on any device.
+
 Glowing sparkles mark objects you can examine. The game autosaves after each seal, so you can pick up again with **Continue** on the title screen.
 
 ## Running it
