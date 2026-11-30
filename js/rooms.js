@@ -822,7 +822,7 @@ defineRoom({
 // ═════════════════════════════════════════════════════════════
 const FLOWERS = [
   { id: 'white', name: 'moon-white bloom', color: '#f3efff', x: 178, y: 330, ix: 195, iy: 330 },
-  { id: 'crimson', name: 'crimson bloom', color: '#ff3d5e', x: 612, y: 228, ix: 650, iy: 300 },
+  { id: 'crimson', name: 'crimson bloom', color: '#ff3d5e', x: 612, y: 228, ix: 628, iy: 292 },
   { id: 'pink', name: 'pale pink bloom', color: '#ffa8dc', x: 362, y: 228, ix: 322, iy: 295 },
   { id: 'gold', name: 'golden bloom', color: '#ffd45a', x: 395, y: 468, ix: 450, iy: 490 },
   { id: 'blue', name: 'sea-blue bloom', color: '#5ab8ff', x: 582, y: 468, ix: 518, iy: 490 }
@@ -832,7 +832,7 @@ let lustProgress = [];
 defineRoom({
   id: 'lust', name: 'Lust — The Violet Conservatory', img: 'lust',
   walk: [[140, 302], [330, 265], [640, 265], [820, 300], [880, 360], [860, 470], [615, 470], [600, 540], [365, 540], [345, 470], [115, 470], [95, 372]],
-  block: [[360, 262, 250, 128], [148, 358, 166, 112], [625, 355, 182, 105], [815, 350, 95, 130], [660, 222, 200, 86], [200, 220, 125, 72], [352, 448, 80, 92], [540, 448, 80, 92]],
+  block: [[372, 262, 226, 128], [148, 358, 166, 112], [645, 355, 162, 105], [815, 350, 95, 130], [660, 222, 200, 86], [200, 220, 125, 72], [352, 448, 80, 92], [540, 448, 80, 92]],
   spawns: { default: { x: 485, y: 518, dir: 'up' } },
   exits: [BACK_TO_HUB('lust')],
   draw(c, t) {
