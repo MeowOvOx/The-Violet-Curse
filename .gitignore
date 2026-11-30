@@ -1,0 +1,6 @@
+# local tooling
+.claude/
+# original prototype archive (its images are already in assets/)
+*.zip
+Thumbs.db
+desktop.ini

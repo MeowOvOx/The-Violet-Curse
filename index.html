@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Violet Curse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="hud-room"></div>
+      <div id="hud-right">
+        <div id="hud-seals"></div>
+        <div id="hud-count">0 / 7</div>
+      </div>
+      <div id="hud-inv"></div>
+    </div>
+    <div id="roomname"></div>
+    <div id="controls">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> move</div>
+      <div><kbd>E</kbd> interact &nbsp;·&nbsp; <kbd>E</kbd> / <kbd>Space</kbd> / click — continue dialogue</div>
+      <div class="dim">Glowing sparkles mark things worth examining.</div>
+    </div>
+    <div id="toasts"></div>
+
+    <!-- dialogue -->
+    <div id="dialog">
+      <img id="dlg-portrait" src="assets/evelyn.png" alt="">
+      <div id="dlg-who"></div>
+      <div id="dlg-text"></div>
+      <div id="dlg-next">▼</div>
+    </div>
+
+    <!-- memory flashback -->
+    <div id="flash">
+      <div id="flash-inner">
+        <div id="flash-title"></div>
+        <div id="flash-body"></div>
+        <div id="flash-next">press E or click to remember…</div>
+      </div>
+    </div>
+
+    <!-- puzzle panel -->
+    <div id="panel"><div id="panel-box" class="panel-box"></div></div>
+
+    <!-- seal obtained -->
+    <div id="seal-get">
+      <div id="seal-get-glyph"></div>
+      <div id="seal-get-name"></div>
+      <div class="sub">Cursed Seal obtained</div>
+    </div>
+
+    <div id="screenflash"></div>
+    <div id="fade"></div>
+
+    <!-- title -->
+    <div id="title">
+      <div class="title-inner">
+        <div class="rose">❦&#xFE0E;</div>
+        <h1>The Violet Curse</h1>
+        <p class="tag">A gothic adventure of seven sealed rooms and one forgotten past.</p>
+        <div id="title-buttons"></div>
+        <p class="keys">Move <kbd>WASD</kbd> / <kbd>Arrows</kbd> · Interact <kbd>E</kbd> · Continue <kbd>Space</kbd> or click</p>
+      </div>
+    </div>
+
+    <!-- victory -->
+    <div id="victory">
+      <div class="title-inner">
+        <div class="rose bloom">❦&#xFE0E;</div>
+        <h1>The Curse is Broken</h1>
+        <p class="tag">Evelyn faced her seven sins, remembered who she was, and chose who she will be.</p>
+        <p id="victory-time" class="tag dim"></p>
+        <button id="again" class="btn big">Play Again</button>
+      </div>
+    </div>
+
+    <div id="loading">Loading the castle…</div>
+  </div>
+
+  <script src="js/sprites.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
