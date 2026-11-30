@@ -10,7 +10,7 @@ const I18N_MISSES = new Set();
 
 const ZH = {
   // ── Interface ──
-  'The Violet Curse': '紫罗兰诅咒',
+  'The Violet Curse': '紫罗兰的诅咒',
   'A gothic adventure of seven sealed rooms and one forgotten past.': '一段哥特式冒险——七个被封印的房间，一段被遗忘的过去。',
   'Start Game': '开始游戏',
   'New Game': '新游戏',
@@ -493,7 +493,7 @@ function applyLangStatic() {
   const touch = typeof IS_TOUCH !== 'undefined' && IS_TOUCH;
   const zh = LANG === 'zh';
   document.documentElement.lang = zh ? 'zh-Hans' : 'en';
-  document.title = zh ? '紫罗兰诅咒 · The Violet Curse' : 'The Violet Curse';
+  document.title = zh ? '紫罗兰的诅咒 · The Violet Curse' : 'The Violet Curse';
   document.body.classList.toggle('lang-zh', zh);
   const keys = document.querySelector('#title .keys');
   const ctr = $('controls');

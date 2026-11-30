@@ -413,3 +413,24 @@ body.lang-zh #dlg-text { font-size: 21px; line-height: 1.7; font-weight: 600; }
 /* phones held sideways: portrait hidden, box between the touch controls */
 body.touch:not(.portrait) #dialog { left: 205px; right: 150px; padding-left: 26px; padding-right: 34px; }
 body.touch:not(.portrait) #dlg-name { left: 18px; }
+
+/* ── Chinese title: elegant European-style serif (ZCOOL XiaoWei) ─────── */
+body.lang-zh .title-inner h1 {
+  font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 400; font-size: 74px; letter-spacing: 12px; padding-left: 12px; line-height: 1.15;
+  background: linear-gradient(180deg, #fff6ff 0%, #ead6ff 45%, #b98ae8 78%, #8a5cd0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: 0.8px rgba(255, 240, 255, 0.55);
+  filter: drop-shadow(0 0 16px rgba(154, 77, 255, 0.75)) drop-shadow(0 3px 0 #2a1048);
+  display: flex; align-items: center; gap: 16px;
+}
+/* ornate gold flourishes either side of the Chinese title */
+body.lang-zh .title-inner h1::before,
+body.lang-zh .title-inner h1::after {
+  content: ''; width: 92px; height: 26px; flex: none; -webkit-text-stroke: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='26' viewBox='0 0 92 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d8b25a' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f2d488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 13H70' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cpath d='M40 13c6-9 16-9 18-2 1 4-3 6-6 4' fill='none' stroke='%23e8c878' stroke-width='1.4'/%3E%3Cpath d='M40 13c6 9 16 9 18 2 1-4-3-6-6-4' fill='none' stroke='%23e8c878' stroke-width='1.4'/%3E%3Cpath d='M80 6l7 7-7 7-7-7z' fill='%23f2d488'/%3E%3Cpath d='M80 9.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='%239a4dff'/%3E%3Ccircle cx='68' cy='13' r='1.8' fill='%23f2d488'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+body.lang-zh .title-inner h1::before { transform: scaleX(1); }
+body.lang-zh .title-inner h1::after { transform: scaleX(-1); }
+body.lang-zh #victory .title-inner h1 { font-size: 64px; }
