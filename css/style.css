@@ -332,3 +332,84 @@ body.lang-zh .book .t { font-size: 13px; letter-spacing: 2px; }
 /* new pixel-art assets: keep pixels square */
 .mframe canvas { width: 72px; }
 .clockface { width: 242px; height: 242px; image-rendering: pixelated; }
+
+/* ── Dialogue box (ornate frame, name plate, bust portrait) ───────────── */
+:root {
+  --dlg-line: #c3a3ee;
+  --dlg-line-dim: rgba(195, 163, 238, 0.45);
+  --dlg-bg-top: rgba(22, 12, 38, 0.97);
+  --dlg-bg-bot: rgba(10, 5, 19, 0.98);
+}
+#dialog {
+  left: 26px; right: 26px; bottom: 14px; min-height: 132px;
+  padding: 30px 46px 22px 236px;
+  background: linear-gradient(180deg, var(--dlg-bg-top), var(--dlg-bg-bot));
+  border: 2px solid var(--dlg-line); border-radius: 3px; outline: none;
+  box-shadow: inset 0 0 0 4px #0d0717, inset 0 0 0 5px var(--dlg-line-dim), 0 8px 26px rgba(0, 0, 0, 0.6);
+}
+#dialog.narration, #dialog.noportrait { padding-left: 48px; }
+#dialog.narration { padding-top: 24px; }
+
+/* bust portrait: stands inside the frame on the left, head rising above it */
+#dlg-portrait {
+  position: absolute; left: 22px; bottom: 6px; height: 200px; width: auto;
+  image-rendering: pixelated; filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+#dialog.noportrait #dlg-portrait { display: none; }
+
+/* name plate with a pointed right end */
+#dlg-name {
+  position: absolute; left: 214px; top: -21px; height: 38px;
+  display: flex; align-items: center; padding: 0 22px 0 20px;
+  background: linear-gradient(180deg, #24133e, #140a24);
+  border: 2px solid var(--dlg-line); border-right: 0; border-radius: 3px 0 0 3px;
+  box-shadow: inset 0 0 0 3px #0d0717, inset 0 0 0 4px var(--dlg-line-dim);
+}
+#dlg-name::after {
+  content: ''; position: absolute; right: -13px; top: 4.5px; width: 25px; height: 25px;
+  background: linear-gradient(135deg, #24133e, #140a24);
+  border-top: 2px solid var(--dlg-line); border-right: 2px solid var(--dlg-line);
+  transform: rotate(45deg);
+}
+#dlg-name::before {
+  content: ''; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
+  background: var(--dlg-line); transform: rotate(45deg);
+}
+#dialog.narration #dlg-name { display: none; }
+#dialog.noportrait #dlg-name { left: 30px; }
+#dlg-who {
+  position: relative; z-index: 1;
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 700; font-size: 24px; letter-spacing: 0.5px;
+  color: #f6eeff; margin: 0; min-height: 0; text-shadow: 0 1px 0 #000;
+}
+
+#dlg-text {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif; font-weight: 600;
+  font-size: 24px; line-height: 1.42; color: #f1e8ff; letter-spacing: 0.2px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+body.lang-zh #dlg-text { font-size: 21px; line-height: 1.7; font-weight: 600; }
+#dialog.narration #dlg-text { font-style: italic; color: #dccbf5; }
+
+/* ornate corners */
+#dialog .dc {
+  position: absolute; width: 30px; height: 30px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30' shape-rendering='crispEdges'%3E%3Cpath d='M2 28V9c0-4 3-7 7-7h19' fill='none' stroke='%23c3a3ee' stroke-width='2'/%3E%3Cpath d='M7 28V13c0-3 3-6 6-6h15' fill='none' stroke='%23c3a3ee' stroke-width='1' opacity='.55'/%3E%3Crect x='10' y='10' width='6' height='6' transform='rotate(45 13 13)' fill='%23c3a3ee'/%3E%3Crect x='12' y='12' width='2' height='2' transform='rotate(45 13 13)' fill='%23fff3ff'/%3E%3C/svg%3E") no-repeat;
+}
+#dialog .dc.tl { left: -4px; top: -4px; }
+#dialog .dc.tr { right: -4px; top: -4px; transform: scaleX(-1); }
+#dialog .dc.bl { left: -4px; bottom: -4px; transform: scaleY(-1); }
+#dialog .dc.br { right: -4px; bottom: -4px; transform: scale(-1, -1); }
+
+/* "continue" gem */
+#dlg-next {
+  position: absolute; right: 18px; bottom: 12px; width: 18px; height: 16px; font-size: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' viewBox='0 0 18 16' shape-rendering='crispEdges'%3E%3Cpolygon points='9,15 1,5 4,1 14,1 17,5' fill='%23c3a3ee'/%3E%3Cpolygon points='9,15 5,5 13,5' fill='%23e9dcff'/%3E%3Cpolygon points='4,1 14,1 17,5 1,5' fill='%238f69c9'/%3E%3C/svg%3E") no-repeat;
+  animation: gembob 0.9s ease-in-out infinite alternate;
+}
+@keyframes gembob { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+
+/* phones held sideways: portrait hidden, box between the touch controls */
+body.touch:not(.portrait) #dialog { left: 205px; right: 150px; padding-left: 26px; padding-right: 34px; }
+body.touch:not(.portrait) #dlg-name { left: 18px; }

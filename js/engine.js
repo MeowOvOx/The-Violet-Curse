@@ -131,7 +131,7 @@ async function say(...lines) {
     if (typeof raw === 'string' && raw.startsWith('*')) line = { who: '', text: raw.slice(1) };
     const isEv = line.who === 'Evelyn';
     box.classList.toggle('narration', !line.who);
-    por.style.display = isEv ? 'block' : 'none';
+    box.classList.toggle('noportrait', !isEv);   // other speakers (notes, letters) show only their name
     who.textContent = T(line.who || '');
     // typewriter; first press completes, second press advances
     let i = 0, done = false;

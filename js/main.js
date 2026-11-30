@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  The Violet Curse — title screen, opening, victory, boot
 // ─────────────────────────────────────────────────────────────
-const ASSET_V = 9; // bump when images change so browsers fetch the new art
+const ASSET_V = 10; // bump when images change so browsers fetch the new art
 const ROOM_IMAGES = {
   pride: 'assets/rooms/r0.jpg', greed: 'assets/rooms/r1.jpg', lust: 'assets/rooms/r2.jpg', wrath: 'assets/rooms/r3.jpg',
   envy: 'assets/rooms/r4.jpg', gluttony: 'assets/rooms/r5.jpg', sloth: 'assets/rooms/r6.jpg', hub: 'assets/rooms/r7.jpg',

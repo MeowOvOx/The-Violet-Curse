@@ -62,8 +62,8 @@ js/touch.js       phone and tablet controls
 js/main.js        boot, title screen, opening sequence, victory screen
 assets/rooms/     room backgrounds (r0–r11)
 assets/sprites/   pixel art: Evelyn sheet (+ stone version, single frames), roses, clock parts
-tools/            asset generators: gen_evelyn_from_ref.py (Evelyn), gen_ref_assets.py (roses & clock), sources in tools/ref/
-assets/evelyn.png dialogue portrait
+tools/            asset generators: gen_evelyn_from_ref.py (Evelyn), gen_portrait.py (dialogue portrait), gen_ref_assets.py (roses & clock), sources in tools/ref/
+assets/portrait_evelyn.png  dialogue portrait (bust)
 ```
 
 **Developer tip:** press `F2` in-game to show walkable areas (green), blockers (red), exits (blue), interaction radii (yellow) and triggers (cyan).
