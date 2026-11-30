@@ -422,7 +422,7 @@ function render() {
   // y-sorted props + player
   const list = (r.props ? r.props() : []).slice();
   const p = G.player;
-  if (p.visible) list.push({ y: p.y, draw: c => drawEvelyn(c, Math.round(p.x), Math.round(p.y), p.dir, p.moving ? 1 + (Math.floor(p.anim * 7) % 2) : 0) });
+  if (p.visible) list.push({ y: p.y, draw: c => drawEvelyn(c, Math.round(p.x), Math.round(p.y), p.dir, p.moving ? (1 + Math.floor(p.anim * 8)) % 4 : 0) });
   list.sort((a, b) => a.y - b.y).forEach(o => o.draw(ctx, G.t));
 
   if (r.drawOver) r.drawOver(ctx, G.t);

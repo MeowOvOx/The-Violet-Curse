@@ -4,7 +4,10 @@
 const ROOM_IMAGES = {
   pride: 'assets/rooms/r0.jpg', greed: 'assets/rooms/r1.jpg', lust: 'assets/rooms/r2.jpg', wrath: 'assets/rooms/r3.jpg',
   envy: 'assets/rooms/r4.jpg', gluttony: 'assets/rooms/r5.jpg', sloth: 'assets/rooms/r6.jpg', hub: 'assets/rooms/r7.jpg',
-  portraits: 'assets/rooms/r8.jpg', stairs: 'assets/rooms/r9.jpg', passage: 'assets/rooms/r10.jpg', chapel: 'assets/rooms/r11.jpg'
+  portraits: 'assets/rooms/r8.jpg', stairs: 'assets/rooms/r9.jpg', passage: 'assets/rooms/r10.jpg', chapel: 'assets/rooms/r11.jpg',
+  evelyn: 'assets/sprites/evelyn_sheet.png', evelynStone: 'assets/sprites/evelyn_stone_sheet.png', roses: 'assets/sprites/roses.png',
+  clockFace: 'assets/sprites/clock_face.png', clockHour: 'assets/sprites/clock_hour.png',
+  clockMinute: 'assets/sprites/clock_minute.png', clockCap: 'assets/sprites/clock_cap.png'
 };
 
 function showControls() {

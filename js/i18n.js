@@ -278,7 +278,7 @@ const ZH = {
   'The food has not rotted. The candles have not burned down. Time itself seems to be waiting at the table.': '食物没有腐烂，蜡烛也没有燃尽。时间本身仿佛也在餐桌旁等待着。',
 
   // ── Lust ──
-  'moon-white bloom': '月白色花朵', 'crimson bloom': '深红色花朵', 'pale pink bloom': '淡粉色花朵', 'golden bloom': '金色花朵', 'sea-blue bloom': '海蓝色花朵',
+  'white rose': '白玫瑰', 'red rose': '红玫瑰', 'pink rose': '粉玫瑰', 'yellow rose': '黄玫瑰', 'blue rose': '蓝玫瑰',
   'This flower is already glowing.': '这朵花已经在发光了。',
   'All four blossoms blaze at once. The vines coiled around the fountain statue shiver… and release their hold.': '四朵花同时绽放出耀眼的光芒。缠绕在喷泉雕像上的藤蔓颤抖着……松开了。',
   "There's a rose in the statue's hands. Several, actually…": '雕像手中有一朵玫瑰。不，其实有好几朵……',

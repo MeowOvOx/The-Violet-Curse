@@ -54,13 +54,15 @@ A wrong answer always gives feedback or a hint and lets you try again without re
 ```
 index.html        page layout: canvas, HUD, dialogue, panels, title and victory screens
 css/style.css     all UI styling
-js/sprites.js     Evelyn's pixel sprite (4 directions, walk cycle) plus statue and mirror variants
+js/sprites.js     draws Evelyn from the sprite sheet (4 directions × 4-frame walk), statue/mirror variants, roses, the pixel clock
 js/engine.js      state and save, input, movement and collision, dialogue, flashbacks, panels, rendering, audio
 js/rooms.js       every room: walkable areas, hotspots, triggers, story events and puzzles
 js/i18n.js        English / Chinese text and the language switch
 js/touch.js       phone and tablet controls
 js/main.js        boot, title screen, opening sequence, victory screen
 assets/rooms/     room backgrounds (r0–r11)
+assets/sprites/   pixel art: Evelyn sheet (+ stone version, single frames), roses, clock parts
+tools/            asset generators: gen_sprites.py (Evelyn), gen_ref_assets.py (roses & clock from tools/ref/)
 assets/evelyn.png dialogue portrait
 ```
 

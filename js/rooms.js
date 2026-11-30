@@ -821,11 +821,11 @@ defineRoom({
 //  ROOM 5 · LUST — THE VIOLET CONSERVATORY
 // ═════════════════════════════════════════════════════════════
 const FLOWERS = [
-  { id: 'white', name: 'moon-white bloom', color: '#f3efff', x: 178, y: 330, ix: 195, iy: 330 },
-  { id: 'crimson', name: 'crimson bloom', color: '#ff3d5e', x: 612, y: 228, ix: 628, iy: 292 },
-  { id: 'pink', name: 'pale pink bloom', color: '#ffa8dc', x: 362, y: 228, ix: 322, iy: 295 },
-  { id: 'gold', name: 'golden bloom', color: '#ffd45a', x: 395, y: 468, ix: 450, iy: 490 },
-  { id: 'blue', name: 'sea-blue bloom', color: '#5ab8ff', x: 582, y: 468, ix: 518, iy: 490 }
+  { id: 'white', name: 'white rose', rose: 4, color: '#f3efff', x: 178, y: 330, ix: 195, iy: 330 },
+  { id: 'crimson', name: 'red rose', rose: 2, color: '#ff3d5e', x: 612, y: 228, ix: 628, iy: 292 },
+  { id: 'pink', name: 'pink rose', rose: 3, color: '#ffa8dc', x: 362, y: 228, ix: 322, iy: 295 },
+  { id: 'gold', name: 'yellow rose', rose: 1, color: '#ffd45a', x: 395, y: 468, ix: 450, iy: 490 },
+  { id: 'blue', name: 'blue rose', rose: 0, color: '#5ab8ff', x: 582, y: 468, ix: 518, iy: 490 }
 ];
 const LUST_SEQ = ['white', 'crimson', 'gold', 'blue'];
 let lustProgress = [];
@@ -836,7 +836,7 @@ defineRoom({
   spawns: { default: { x: 485, y: 518, dir: 'up' } },
   exits: [BACK_TO_HUB('lust')],
   draw(c, t) {
-    FLOWERS.forEach(f => drawBloom(c, f.x, f.y, f.color, t, lustProgress.includes(f.id) || F('lust.vines')));
+    FLOWERS.forEach(f => drawRose(c, f.x, f.y, f.rose, t, lustProgress.includes(f.id) || F('lust.vines')));
     // vines over the fountain statue until released
     if (!F('lust.vines')) {
       c.save(); c.strokeStyle = '#1e3a24'; c.lineWidth = 4;
@@ -1089,42 +1089,6 @@ const PART_ORDER = ['gear', 'pendulum', 'hand'];
 let slothBloom = 0;
 G.slothDoneT = null;
 
-/** One clock face used both in the room and in the puzzle panel, so they always match. */
-function drawClockFace(c, cx, cy, R, { hr = 12, mn = 0, minute = true } = {}) {
-  c.save();
-  const face = c.createRadialGradient(cx - R * 0.2, cy - R * 0.25, R * 0.1, cx, cy, R);
-  face.addColorStop(0, '#8a64bd'); face.addColorStop(1, '#4a2e78');
-  c.fillStyle = face; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
-  c.lineWidth = R * 0.07; c.strokeStyle = '#2a1640'; c.stroke();
-  c.lineWidth = R * 0.025; c.strokeStyle = '#c9a24a'; c.beginPath(); c.arc(cx, cy, R * 0.955, 0, 7); c.stroke();
-  c.lineWidth = R * 0.02; c.strokeStyle = 'rgba(34,18,58,0.6)'; c.beginPath(); c.arc(cx, cy, R * 0.6, 0, 7); c.stroke();
-  // minute ticks
-  c.strokeStyle = '#2a1640';
-  for (let i = 0; i < 60; i++) {
-    const a = i * Math.PI / 30, big = i % 5 === 0;
-    c.lineWidth = big ? R * 0.025 : R * 0.012;
-    c.beginPath();
-    c.moveTo(cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92);
-    c.lineTo(cx + Math.cos(a) * R * (big ? 0.85 : 0.88), cy + Math.sin(a) * R * (big ? 0.85 : 0.88));
-    c.stroke();
-  }
-  // roman numerals
-  c.fillStyle = '#22123a'; c.font = `700 ${Math.round(R * 0.17)}px Cinzel, serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((r, i) => {
-    const a = i * Math.PI / 6 - Math.PI / 2;
-    c.fillText(r, cx + Math.cos(a) * R * 0.72, cy + Math.sin(a) * R * 0.72);
-  });
-  // hands (only two: hour + minute)
-  const hand = (ang, len, w, col) => {
-    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(cx - Math.cos(ang) * len * 0.15, cy - Math.sin(ang) * len * 0.15);
-    c.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len); c.stroke();
-  };
-  hand((((hr % 12) + mn / 60) / 12) * Math.PI * 2 - Math.PI / 2, R * 0.45, R * 0.075, '#1b0e2e');
-  if (minute) hand((mn / 60) * Math.PI * 2 - Math.PI / 2, R * 0.74, R * 0.045, '#1b0e2e');
-  c.fillStyle = '#e2bd5c'; c.beginPath(); c.arc(cx, cy, R * 0.06, 0, 7); c.fill();
-  c.restore();
-}
 /** What the room's clock shows right now. */
 function slothClock() {
   if (F('sloth.done')) {
@@ -1144,7 +1108,7 @@ defineRoom({
   update(dt) { if (F('sloth.done') && slothBloom < 1) slothBloom = Math.min(1, slothBloom + dt / 3); },
   draw(c, t) {
     // the great clock (painted over the background so it matches the puzzle)
-    drawClockFace(c, 351, 122, 104, slothClock());
+    drawPixelClock(c, 351, 122, 2, slothClock());
     if (F('sloth.done')) {
       // sleeping plants bloom
       [[40, 470], [80, 500], [905, 455], [930, 500], [30, 380], [880, 520], [610, 520], [240, 520]].forEach(([x, y], i) => {
@@ -1222,14 +1186,14 @@ defineRoom({
             };
             const step2 = () => {
               body.innerHTML = '<p class="p-text">The mechanism is whole. Set the hands to the hour the clock stopped — then wind it.</p>';
-              const face = document.createElement('canvas'); face.width = 200; face.height = 200; face.className = 'clockface'; body.appendChild(face);
+              const face = document.createElement('canvas'); face.width = 242; face.height = 242; face.className = 'clockface'; body.appendChild(face);
               const row = document.createElement('div'); row.className = 'p-row'; body.appendChild(row);
               body.appendChild(h);
               let hr = G.state.flags['sloth.hr'] || 12, mn = G.state.flags['sloth.mn'] || 0;
               const draw = () => {
                 const g = face.getContext('2d');
-                g.clearRect(0, 0, 200, 200);
-                drawClockFace(g, 100, 100, 94, { hr, mn, minute: true });
+                g.clearRect(0, 0, 242, 242);
+                drawPixelClock(g, 121, 121, 2, { hr, mn, minute: true });
                 setF('sloth.hr', hr); setF('sloth.mn', mn);
               };
               row.appendChild(btn('Hour +1', () => { hr = hr % 12 + 1; draw(); }));
