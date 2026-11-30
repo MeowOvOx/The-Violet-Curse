@@ -79,11 +79,7 @@ if (IS_TOUCH) document.body.classList.add('touch');
   document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('#panel')) e.preventDefault(); }, { passive: false });
 
   // touch wording for the help text
-  if (IS_TOUCH) {
-    $('controls').innerHTML = '<div>Drag the <b>pad</b> to move · tap <kbd>E</kbd> to interact</div><div>Tap the screen to continue dialogue</div><div class="dim">Glowing sparkles mark things worth examining.</div>';
-    document.querySelector('#title .keys').innerHTML = 'Drag the pad to move · Tap <kbd>E</kbd> to interact · Tap to continue';
-    $('flash-next').textContent = 'tap to remember…';
-  }
+  applyLangStatic();
   addEventListener('orientationchange', () => setTimeout(fit, 250));
   fit();
 })();

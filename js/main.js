@@ -64,10 +64,12 @@ function showVictory() {
 }
 
 $('again').addEventListener('click', () => location.reload());
+document.querySelectorAll('#lang-switch button').forEach(b => b.addEventListener('click', () => { SFX.click(); setLang(b.dataset.lang); }));
 
 // Title screen background: slow pan across the Grand Hall
 async function boot() {
   fit();
+  applyLangStatic(); i18nRefresh();
   await loadImages(ROOM_IMAGES);
   $('loading').remove();
   G.room = ROOMS.hub; G.player.visible = false; initMotes(G.room);

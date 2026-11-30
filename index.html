@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <title>The Violet Curse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Pixelify+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <div id="stage">
@@ -68,6 +68,10 @@
         <div class="rose">❦&#xFE0E;</div>
         <h1>The Violet Curse</h1>
         <p class="tag">A gothic adventure of seven sealed rooms and one forgotten past.</p>
+        <div id="lang-switch" role="group" aria-label="Language">
+          <button class="btn lang" data-lang="en">English</button>
+          <button class="btn lang" data-lang="zh">华文</button>
+        </div>
         <div id="title-buttons"></div>
         <p class="keys">Move <kbd>WASD</kbd> / <kbd>Arrows</kbd> · Interact <kbd>E</kbd> · Continue <kbd>Space</kbd> or click</p>
       </div>
@@ -95,10 +99,11 @@
   <div id="rotate-tip">↻ Turn your phone sideways for a bigger view</div>
   <button id="fsbtn" aria-label="Fullscreen">⛶</button>
 
-  <script src="js/sprites.js?v=5"></script>
-  <script src="js/engine.js?v=5"></script>
-  <script src="js/rooms.js?v=5"></script>
-  <script src="js/touch.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/sprites.js?v=6"></script>
+  <script src="js/engine.js?v=6"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/rooms.js?v=6"></script>
+  <script src="js/touch.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

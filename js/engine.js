@@ -91,7 +91,11 @@ addEventListener('keydown', e => {
   if (!k) return;
   if (G.panelOpen && k === 'act') return; // panels are mouse-driven; let buttons work
   e.preventDefault();
-  if (!G.keys[k]) { G.keys[k] = true; G.keyOrder.push(k); if (k === 'act' && !e.repeat) onAction(); }
+  if (!G.keys[k]) {
+    G.keys[k] = true;
+    if (k === 'act') { if (!e.repeat) onAction(); }
+    else G.keyOrder.push(k); // only directions decide movement
+  }
 });
 addEventListener('keyup', e => {
   const k = KEYMAP[e.code]; if (!k) return;
@@ -128,11 +132,11 @@ async function say(...lines) {
     const isEv = line.who === 'Evelyn';
     box.classList.toggle('narration', !line.who);
     por.style.display = isEv ? 'block' : 'none';
-    who.textContent = line.who || '';
+    who.textContent = T(line.who || '');
     // typewriter; first press completes, second press advances
     let i = 0, done = false;
     txt.textContent = '';
-    const full = line.text;
+    const full = T(line.text);
     const timer = setInterval(() => {
       i += 1; txt.textContent = full.slice(0, i);
       if (i % 3 === 0) SFX.blip();
@@ -150,14 +154,14 @@ $('dialog') && $('dialog').addEventListener('click', () => onAction());
 async function flashback(title, lines) {
   const ov = $('flash'), body = $('flash-body');
   SFX.memory();
-  $('flash-title').textContent = title;
+  $('flash-title').textContent = T(title);
   body.innerHTML = '';
   ov.classList.add('show');
   await sleep(700);
   for (const l of lines) {
     const p = document.createElement('p');
     if (l.startsWith('"')) p.className = 'quote';
-    p.textContent = l;
+    p.textContent = T(l);
     body.appendChild(p);
     requestAnimationFrame(() => p.classList.add('in'));
     await waitAdvance();
@@ -311,13 +315,18 @@ function walkable(x, y) {
 function activeHotspots() {
   return (G.room.hotspots || []).filter(h => !h.show || h.show());
 }
+const INTERACT_SCALE = 1.35; // generous interaction range so E/tap triggers easily
 function nearestHotspot() {
   const p = G.player;
   let best = null, bd = 1e9;
   for (const h of activeHotspots()) {
-    const ix = h.ix ?? h.x, iy = h.iy ?? h.y;
-    const d = Math.hypot(p.x - ix, (p.y - iy) * 1.2);
-    if (d < (h.r || 70) && d < bd) { best = h; bd = d; }
+    // an object can be reached from several standing spots (ix/iy plus optional ixs)
+    const spots = [[h.ix ?? h.x, h.iy ?? h.y], ...(h.ixs || [])];
+    const reach = (h.r || 70) * INTERACT_SCALE;
+    for (const [ix, iy] of spots) {
+      const d = Math.hypot(p.x - ix, p.y - iy);
+      if (d < reach && d < bd) { best = h; bd = d; }
+    }
   }
   return best;
 }
@@ -366,7 +375,7 @@ function update(dt) {
   if (!G.room) return;
   const p = G.player;
   if (canMove()) {
-    const k = G.keyOrder[G.keyOrder.length - 1]; // four directions, newest key wins
+    const k = G.keyOrder.filter(x => x !== 'act').pop(); // four directions, newest key wins
     let dx = 0, dy = 0;
     if (k === 'up') dy = -1; else if (k === 'down') dy = 1; else if (k === 'left') dx = -1; else if (k === 'right') dx = 1;
     if (dx || dy) {
@@ -445,16 +454,16 @@ function drawPrompt() {
   if (!canMove()) return;
   const h = nearestHotspot();
   if (!h) return;
-  const label = typeof h.label === 'function' ? h.label() : h.label;
+  const label = T(typeof h.label === 'function' ? h.label() : h.label);
   ctx.save();
-  ctx.font = '16px "Pixelify Sans", monospace';
+  ctx.font = '16px "Pixelify Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif';
   const tw = ctx.measureText(label).width;
   const w = tw + 44, x = Math.max(6, Math.min(W - w - 6, G.player.x - w / 2)), y = G.player.y - 118;
   ctx.fillStyle = 'rgba(18,8,34,0.88)'; ctx.strokeStyle = '#c89bff'; ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, 28, 6); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#f2cf6b'; roundRect(ctx, x + 6, y + 5, 20, 18, 3); ctx.fill();
   ctx.fillStyle = '#1b1028'; ctx.font = 'bold 14px "Pixelify Sans", monospace'; ctx.fillText('E', x + 11, y + 19);
-  ctx.fillStyle = '#f1e6ff'; ctx.font = '16px "Pixelify Sans", monospace'; ctx.fillText(label, x + 34, y + 19);
+  ctx.fillStyle = '#f1e6ff'; ctx.font = '16px "Pixelify Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif'; ctx.fillText(label, x + 34, y + 19);
   ctx.restore();
 }
 function roundRect(c, x, y, w, h, r) {
