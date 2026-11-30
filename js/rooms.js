@@ -213,7 +213,7 @@ function hubDoorExit(s) {
 defineRoom({
   id: 'hub', name: 'The Grand Hall', img: 'hub',
   walk: [[225, 258], [740, 258], [800, 296], [860, 318], [862, 352], [738, 395], [705, 470], [690, 540], [270, 540], [258, 470], [228, 395], [104, 352], [106, 318], [168, 296]],
-  block: [[176, 278, 42, 62], [748, 278, 42, 62], [228, 352, 46, 34], [690, 344, 46, 34], [282, 405, 36, 58], [645, 415, 40, 50]],
+  block: [[182, 285, 32, 48], [754, 285, 32, 48], [234, 358, 38, 26], [694, 350, 38, 26], [282, 405, 36, 58], [645, 415, 40, 50]],
   spawns: Object.assign({
     default: { x: 480, y: 505, dir: 'up' }, south: { x: 480, y: 505, dir: 'up' },
     west: { x: 140, y: 335, dir: 'right' }, east: { x: 828, y: 335, dir: 'left' },
@@ -246,7 +246,7 @@ defineRoom({
       }
     },
     {
-      id: 'angelL', x: 60, y: 230, ix: 130, iy: 335, r: 55, label: 'Look at the angel',
+      id: 'angelL', x: 60, y: 230, ix: 168, iy: 330, r: 58, label: 'Look at the angel',
       async act() { await say(byMem('A stone angel, its head bowed. Its hands are pressed together as if pleading.', 'The angel is weeping. I never noticed that before… I never looked.', 'They carved these angels to watch over me. They are still waiting.')); }
     }
   ],
@@ -511,7 +511,7 @@ defineRoom({
 defineRoom({
   id: 'greed', name: 'Greed — The Gilded Library', img: 'greed', mote: '255,215,140',
   walk: [[150, 240], [225, 290], [300, 290], [390, 342], [570, 342], [645, 290], [720, 290], [800, 240], [880, 300], [900, 470], [870, 540], [90, 540], [60, 470], [80, 300]],
-  block: [[18, 252, 128, 128], [85, 380, 118, 86], [738, 195, 124, 92], [745, 300, 112, 135], [640, 440, 96, 75], [228, 445, 104, 70], [174, 482, 40, 58], [338, 482, 40, 58], [584, 482, 40, 58], [744, 482, 46, 58]],
+  block: [[18, 252, 128, 128], [85, 380, 118, 86], [738, 195, 124, 92], [752, 305, 96, 125], [640, 440, 96, 75], [228, 445, 104, 70], [174, 482, 40, 58], [338, 482, 40, 58], [584, 482, 40, 58], [744, 482, 46, 58]],
   spawns: { default: { x: 480, y: 515, dir: 'up' } },
   exits: [BACK_TO_HUB('greed')],
   draw(c, t) {
@@ -570,7 +570,7 @@ defineRoom({
       }
     },
     {
-      id: 'shelfR', x: 830, y: 140, ix: 880, iy: 310, r: 60, label: 'Browse the shelves',
+      id: 'shelfR', x: 830, y: 140, ix: 706, iy: 306, r: 62, label: 'Browse the shelves',
       async act() { await say('*Every book on this shelf is a ledger: debts, rents, taxes. Thousands of names, all owing her something.'); }
     },
     {
@@ -727,7 +727,7 @@ const FEAST_HINT = {
 defineRoom({
   id: 'gluttony', name: 'Gluttony — The Endless Banquet', img: 'gluttony',
   walk: [[105, 250], [172, 250], [176, 408], [790, 408], [795, 250], [860, 250], [885, 445], [885, 540], [75, 540], [75, 445]],
-  block: [[60, 425, 186, 115], [712, 428, 180, 112]],
+  block: [[60, 442, 186, 98], [712, 442, 180, 98]],
   spawns: { default: { x: 480, y: 515, dir: 'up' } },
   exits: [BACK_TO_HUB('gluttony')],
   draw(c, t) {
@@ -951,8 +951,8 @@ defineRoom({
 //  ROOM 6 · WRATH — THE CRIMSON FORGE
 // ═════════════════════════════════════════════════════════════
 const CHANNELS = [
-  { id: 'right', name: 'eastern brazier', x: 815, y: 300, ix: 745, iy: 440 },
-  { id: 'left', name: 'western brazier', x: 150, y: 300, ix: 215, iy: 440 },
+  { id: 'right', name: 'eastern brazier', x: 815, y: 300, ix: 735, iy: 455 },
+  { id: 'left', name: 'western brazier', x: 150, y: 300, ix: 232, iy: 445 },
   { id: 'heart', name: 'great furnace', x: 480, y: 160, ix: 480, iy: 275 }
 ];
 const WRATH_SEQ = ['right', 'left', 'heart'];
@@ -961,7 +961,7 @@ let wrathProgress = [];
 defineRoom({
   id: 'wrath', name: 'Wrath — The Crimson Forge', img: 'wrath', mote: '255,140,110', dark: 0.6,
   walk: [[330, 258], [630, 258], [700, 330], [760, 455], [790, 540], [170, 540], [200, 455], [260, 330]],
-  block: [[210, 280, 100, 112], [640, 280, 96, 92], [328, 300, 28, 76], [640, 385, 100, 66], [298, 470, 58, 70], [600, 458, 56, 82]],
+  block: [[210, 280, 100, 112], [640, 280, 96, 92], [328, 300, 28, 76], [652, 385, 80, 50], [304, 482, 46, 58], [606, 482, 44, 58]],
   spawns: { default: { x: 480, y: 515, dir: 'up' } },
   exits: [BACK_TO_HUB('wrath')],
   props() {
@@ -1131,7 +1131,7 @@ defineRoom({
       async act() { await say('*Behind a row of unread books, something glints.'); gain('gear', PARTS.gear, '⚙'); await say('A brass gear… the heart of a clock.'); }
     },
     {
-      id: 'bed', x: 775, y: 270, ix: 705, iy: 422, r: 60, label: 'Check the bed', show: () => !hasItem('hand') && !F('sloth.placed'),
+      id: 'bed', x: 775, y: 270, ix: 598, iy: 336, r: 62, label: 'Check the bed', show: () => !hasItem('hand') && !F('sloth.placed'),
       async act() { await say('*A white cat sleeps on the pillow and does not stir. Beneath the blanket, something long and thin…'); gain('hand', PARTS.hand, '➶'); await say('The clock\'s missing hand. Sorry, kitty.'); }
     },
     {
