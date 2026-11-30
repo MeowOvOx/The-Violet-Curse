@@ -559,6 +559,6 @@ function loadImages(map) {
   return Promise.all(Object.entries(map).map(([k, src]) => new Promise(res => {
     const im = new Image();
     im.onload = () => res(); im.onerror = () => { console.warn('missing', src); res(); };
-    im.src = src; G.imgs[k] = im;
+    im.src = src + (typeof ASSET_V !== 'undefined' ? '?v=' + ASSET_V : ''); G.imgs[k] = im;
   })));
 }

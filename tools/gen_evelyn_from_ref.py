@@ -134,9 +134,31 @@ def main():
     downs = [frame(b) for b in front]
     ups4 = [frame(b) for b in back]
     ups = [ups4[1], ups4[2], ups4[3], ups4[2]]          # frame 0 has the rose on the other side
-    lefts3 = [frame(b) for b in side]
-    lefts = [lefts3[0], lefts3[1], lefts3[0], lefts3[1]]  # frame 2 blinks, leave it out
+    # Side frames in the reference don't all face the same way, which made the
+    # walk cycle flip left/right every step. Detect where each face looks and
+    # mirror every side frame so they all face LEFT.
+    def faces_left(f):
+        px = f.load()
+        head = [(x, y) for y in range(0, 55) for x in range(FW) if px[x, y][3]]
+        skin = [(x, y) for y in range(10, 55) for x in range(FW)
+                if px[x, y][3] and px[x, y][0] > 200 and px[x, y][1] > 160 and px[x, y][2] > 170 and px[x, y][0] >= px[x, y][2] - 12]
+        hx = (min(x for x, y in head) + max(x for x, y in head)) / 2
+        sx = sum(x for x, y in skin) / max(1, len(skin))
+        return sx < hx
+
+    side_all = [frame(b) for b in row1[4:7] + row2[4:7]]
+    side_left = [f if faces_left(f) else f.transpose(Image.FLIP_LEFT_RIGHT) for f in side_all]
+    print('side frames facing left originally:', [faces_left(f) for f in side_all])
+    # walk cycle from frames that keep the hair rose behind the head (no flicker):
+    # 3 = standing/passing, 1 and 4 = strides. (0 was mirrored from a right-facing
+    # pose so its rose ends up in front; 2 has closed eyes.)
+    lefts = [side_left[3], side_left[1], side_left[3], side_left[4]]
     rights = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in lefts]
+    if '--preview' in sys.argv:
+        strip = Image.new('RGBA', (FW * len(side_left), FH), (40, 24, 60, 255))
+        for i, f in enumerate(side_left):
+            strip.paste(f, (i * FW, 0), f)
+        strip.resize((strip.width * 4, strip.height * 4), Image.NEAREST).save(os.path.join(sys.argv[-1], 'side_frames.png'))
     rows = [('down', downs), ('left', lefts), ('right', rights), ('up', ups)]
 
     os.makedirs(os.path.join(OUT, 'evelyn_frames'), exist_ok=True)
