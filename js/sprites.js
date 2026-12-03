@@ -125,11 +125,7 @@ function drawPixelClock(ctx, cx, cy, scale, { hr = 12, mn = 0, minute = true } =
 /** A stone statue of Evelyn on a pedestal. */
 function drawStatue(ctx, x, y, opts, glow) {
   ctx.save();
-  // pedestal
-  ctx.fillStyle = '#2a2236'; ctx.fillRect(x - 26, y - 22, 52, 24);
-  ctx.fillStyle = '#6d6480'; ctx.fillRect(x - 24, y - 22, 48, 6);
-  ctx.fillStyle = '#4d455d'; ctx.fillRect(x - 22, y - 16, 44, 16);
-  ctx.fillStyle = '#d6b45f'; ctx.fillRect(x - 22, y - 10, 44, 2);
+  drawPedestal(ctx, x, y);
   if (glow) {
     ctx.globalCompositeOperation = 'lighter';
     const gr = ctx.createRadialGradient(x, y - 60, 4, x, y - 60, 70);
@@ -137,8 +133,28 @@ function drawStatue(ctx, x, y, opts, glow) {
     ctx.fillStyle = gr; ctx.fillRect(x - 70, y - 130, 140, 140);
     ctx.globalCompositeOperation = 'source-over';
   }
-  drawEvelyn(ctx, x, y - 20, opts.dir || 'down', 0, Object.assign({ palette: 'stone', noShadow: true }, opts));
+  drawEvelyn(ctx, x, y - PEDESTAL_H + 2, opts.dir || 'down', 0, Object.assign({ palette: 'stone', noShadow: true }, opts));
   ctx.restore();
+}
+
+/** Carved lilac-stone pedestal with gold trim, matching the angel pedestals in the room art. */
+const PEDESTAL_H = 34;
+function drawPedestal(c, x, y) {
+  const r = (px, py, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x + px), Math.round(y + py), w, h); };
+  // soft contact shadow on the floor
+  c.save(); c.fillStyle = 'rgba(12,4,24,0.5)'; c.beginPath(); c.ellipse(x, y - 1, 36, 7, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  // base slab
+  r(-31, -8, 62, 8, '#2a2236'); r(-30, -8, 60, 7, '#6e6488'); r(-30, -8, 60, 1, '#a89ec0'); r(-30, -2, 60, 1, '#4c4363');
+  // body
+  r(-25, -27, 50, 20, '#2a2236'); r(-24, -27, 48, 19, '#8e84a6');
+  r(-24, -27, 3, 19, '#a99fc0'); r(19, -27, 5, 19, '#6c6287');                 // lit left edge, shaded right
+  r(-16, -24, 32, 13, '#6f6589'); r(-16, -24, 32, 1, '#5a5073'); r(-16, -12, 32, 1, '#a99fc0'); // carved panel
+  r(-3, -21, 6, 7, '#d6b45f'); r(-1, -23, 2, 11, '#d6b45f'); r(-5, -19, 10, 3, '#d6b45f');       // gold diamond emblem
+  r(-1, -19, 2, 3, '#9a4dff');
+  r(-24, -9, 48, 1, '#d6b45f');                                                // gold band
+  // cap slab
+  r(-29, -34, 58, 8, '#2a2236'); r(-28, -34, 56, 7, '#bdb3cf'); r(-28, -34, 56, 2, '#ddd6ea'); r(-28, -28, 56, 1, '#7d7396');
+  r(-28, -31, 56, 1, '#d6b45f');
 }
 
 /** Small glowing pixel flower used in the conservatory. */

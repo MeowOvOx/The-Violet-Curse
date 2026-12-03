@@ -375,9 +375,9 @@ defineRoom({
 //  ROOM 1 · PRIDE — THE HALL OF VANITY
 // ═════════════════════════════════════════════════════════════
 const PRIDE_STATUES = [
-  { id: 'A', x: 215, y: 478, opts: { crown: true, rose: null, dir: 'down' }, desc: 'A stone queen with a crown upon her head. Her hands are empty. She faces the hall.' },
+  { id: 'A', x: 232, y: 526, opts: { crown: true, rose: null, dir: 'down' }, desc: 'A stone queen with a crown upon her head. Her hands are empty. She faces the hall.' },
   { id: 'B', x: 480, y: 412, opts: { crown: true, rose: 'right', dir: 'up' }, desc: 'A stone queen, crowned, a rose in her hand — but she has turned her back on the hall.' },
-  { id: 'C', x: 745, y: 478, opts: { crown: true, rose: 'right', dir: 'down' }, desc: 'A stone queen, crowned, holding a rose close. She faces the hall, as if waiting for others to kneel.' }
+  { id: 'C', x: 728, y: 526, opts: { crown: true, rose: 'right', dir: 'down' }, desc: 'A stone queen, crowned, holding a rose close. She faces the hall, as if waiting for others to kneel.' }
 ];
 const PRIDE_SEQ = ['☾', '❦', '♛'];
 
@@ -435,8 +435,17 @@ function drawPrideBanner(c, t) {
 
 defineRoom({
   id: 'pride', name: 'Pride — The Hall of Vanity', img: 'pride',
-  walk: [[395, 250], [575, 250], [590, 330], [660, 345], [690, 400], [860, 470], [870, 540], [95, 540], [105, 470], [275, 400], [305, 345], [380, 330]],
-  block: [[212, 290, 92, 118], [666, 290, 92, 118], ...PRIDE_STATUES.map(s => [s.x - 26, s.y - 22, 52, 24])],
+  walk: [
+    [[395, 250], [575, 250], [590, 330], [660, 345], [690, 400], [860, 470], [870, 540], [95, 540], [105, 470], [275, 400], [305, 345], [380, 330]],
+    [[660, 338], [905, 338], [905, 470], [660, 470]],          // floor below the eastern banner
+    [[55, 338], [300, 338], [300, 470], [55, 470]]             // floor below the western banner
+  ],
+  block: [
+    [212, 290, 92, 118], [666, 290, 92, 118],                  // angel pedestals
+    [812, 300, 76, 82], [66, 300, 86, 82],                     // rose urns
+    [300, 330, 50, 66], [612, 330, 50, 66],                    // potted roses on posts
+    ...PRIDE_STATUES.map(s => [s.x - 30, s.y - 30, 60, 30])
+  ],
   spawns: { default: { x: 480, y: 515, dir: 'up' } },
   exits: [BACK_TO_HUB('pride')],
   props() {
@@ -457,7 +466,7 @@ defineRoom({
   },
   hotspots: [
     {
-      id: 'banner', x: BANNER.x + BANNER.w / 2, y: 150, ix: 800, iy: 478, ixs: [[612, 352]], r: 70,
+      id: 'banner', x: BANNER.x + BANNER.w / 2, y: 150, ix: 846, iy: 405, ixs: [[780, 420]], r: 70,
       label: 'Pull the banner aside', show: () => !F('pride.banner'),
       async act() {
         await say('*One royal banner hangs a little crooked, as if something behind it pushes it away from the wall.');
@@ -467,7 +476,7 @@ defineRoom({
       }
     },
     {
-      id: 'portrait', x: BANNER.x + BANNER.w / 2, y: 120, ix: 800, iy: 478, ixs: [[612, 352]], r: 70,
+      id: 'portrait', x: BANNER.x + BANNER.w / 2, y: 120, ix: 846, iy: 405, ixs: [[780, 420]], r: 70,
       label: 'Examine the portrait', show: () => F('pride.banner'),
       async act() {
         setF('pride.portrait');
@@ -476,7 +485,9 @@ defineRoom({
       }
     },
     ...PRIDE_STATUES.map(s => ({
-      id: 'statue' + s.id, x: s.x, y: s.y - 95, ix: s.x, iy: s.id === 'B' ? s.y + 32 : s.y + 36, r: 52,
+      id: 'statue' + s.id, x: s.x, y: s.y - 110,
+      ix: s.id === 'B' ? s.x : s.x + 52, iy: s.id === 'B' ? s.y + 32 : s.y - 6,
+      ixs: s.id === 'B' ? [] : [[s.x - 52, s.y - 6]], r: 52,
       label: 'Examine the statue', show: () => !F('pride.statue'),
       async act() {
         await say('*' + s.desc);
