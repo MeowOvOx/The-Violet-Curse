@@ -156,7 +156,11 @@ const ZH = {
   'It matches the portrait… The mirror is calling to me.': '和肖像一模一样……那面镜子在呼唤我。',
   'The rune grinds but stays cold.': '符文转动了一下，却依然冰冷。',
   'Wrong one. The portrait showed a crown, a rose… and a queen who faces those who kneel.': '不是这一尊。肖像里有王冠、有玫瑰……而且女王面向那些下跪的人。',
-  'Nothing. Maybe the portrait on the wall can tell me which statue is the real queen.': '没有反应。也许墙上的肖像能告诉我，哪一尊才是真正的女王。',
+  'Nothing. Maybe a portrait of the queen is hidden somewhere in this hall.': '没有反应。也许这座大厅里藏着一幅女王的肖像。',
+  'Pull the banner aside': '拨开旗帜',
+  'One royal banner hangs a little crooked, as if something behind it pushes it away from the wall.': '有一面王室旗帜挂得有点歪，好像后面有什么东西把它从墙上顶了出来。',
+  'Evelyn draws the heavy banner aside. Behind it, a gilded portrait has been hidden against the stone.': '伊芙琳把沉重的旗帜拨到一旁。后面的石墙上，藏着一幅镶金的肖像。',
+  'A queen in violet stares out of the gilded frame. A golden crown rests on her head, a purple rose is held close to her heart, and she gazes straight at the viewer — as though everyone should kneel.': '镶金画框里，一位身穿紫衣的女王凝视着前方。她头戴金色王冠，紫色玫瑰贴在胸前，目光直视着看画的人——仿佛所有人都该向她下跪。',
   'Look into the vanity glass': '看向虚荣之镜',
   'Just dark glass. My reflection is too faint to see.': '只是一面黑暗的玻璃。我的倒影太模糊了，看不清。',
   'The Vanity Glass': '虚荣之镜',
@@ -180,7 +184,7 @@ const ZH = {
   '"I remember this throne… I used to sit here."': '“我记得这张王座……我以前就坐在这里。”',
   'Wait… Is that woman… me?': '等等……那个女人……是我吗？',
   'This room looks familiar… Have I been here before?': '这个房间看起来好熟悉……我以前来过这里吗？',
-  'Three stone statues of the same crowned woman stand in the hall. A portrait hangs high on the eastern wall, and an empty throne waits at the top of the stairs.': '大厅里立着三尊同一位戴冠女子的石像。东墙高处挂着一幅肖像，台阶顶端是一张空着的王座。',
+  'Three stone statues of the same crowned woman stand in the hall. Royal banners hang from the walls — one of them slightly crooked — and an empty throne waits at the top of the stairs.': '大厅里立着三尊同一位戴冠女子的石像。墙上挂着王室旗帜——其中一面有点歪——台阶顶端是一张空着的王座。',
 
   // ── Greed ──
   'Search the bookshelf': '搜查书架',

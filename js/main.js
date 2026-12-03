@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────────────────────
 //  The Violet Curse — title screen, opening, victory, boot
 // ─────────────────────────────────────────────────────────────
-const ASSET_V = 10; // bump when images change so browsers fetch the new art
+const ASSET_V = 12; // bump when images change so browsers fetch the new art
 const ROOM_IMAGES = {
   pride: 'assets/rooms/r0.jpg', greed: 'assets/rooms/r1.jpg', lust: 'assets/rooms/r2.jpg', wrath: 'assets/rooms/r3.jpg',
   envy: 'assets/rooms/r4.jpg', gluttony: 'assets/rooms/r5.jpg', sloth: 'assets/rooms/r6.jpg', hub: 'assets/rooms/r7.jpg',
   portraits: 'assets/rooms/r8.jpg', stairs: 'assets/rooms/r9.jpg', passage: 'assets/rooms/r10.jpg', chapel: 'assets/rooms/r11.jpg',
   evelyn: 'assets/sprites/evelyn_sheet.png', evelynStone: 'assets/sprites/evelyn_stone_sheet.png', evelynRed: 'assets/sprites/evelyn_red_eyes.png', roses: 'assets/sprites/roses.png',
   clockFace: 'assets/sprites/clock_face.png', clockHour: 'assets/sprites/clock_hour.png',
-  clockMinute: 'assets/sprites/clock_minute.png', clockCap: 'assets/sprites/clock_cap.png'
+  clockMinute: 'assets/sprites/clock_minute.png', clockCap: 'assets/sprites/clock_cap.png', portraitFrame: 'assets/sprites/portrait_frame.png'
 };
 
 function showControls() {

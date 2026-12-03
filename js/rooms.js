@@ -381,6 +381,58 @@ const PRIDE_STATUES = [
 ];
 const PRIDE_SEQ = ['☾', '❦', '♛'];
 
+// the eastern banner (painted into the room art) and the portrait hidden behind it
+const BANNER = { x: 803, y: 0, w: 80, h: 254 };
+G.bannerT = null;
+function drawBrickWall(c, x, y, w, h) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.fillStyle = '#1a1029'; c.fillRect(x, y, w, h);
+  for (let row = 0, yy = y; yy < y + h; row++, yy += 10) {
+    for (let xx = x - (row % 2 ? 9 : 0); xx < x + w; xx += 18) {
+      const n = ((xx * 7 + yy * 13) % 9) / 9;
+      c.fillStyle = `rgb(${46 + n * 10},${30 + n * 6},${74 + n * 12})`;
+      c.fillRect(xx + 1, yy + 1, 16, 8);
+      c.fillStyle = 'rgba(120,90,170,0.35)'; c.fillRect(xx + 1, yy + 1, 16, 1);
+    }
+  }
+  const sh = c.createLinearGradient(0, y, 0, y + h);
+  sh.addColorStop(0, 'rgba(10,4,20,0.55)'); sh.addColorStop(1, 'rgba(10,4,20,0.25)');
+  c.fillStyle = sh; c.fillRect(x, y, w, h);
+  c.restore();
+}
+function drawPrideBanner(c, t) {
+  if (!F('pride.banner')) return;                      // untouched: the painted banner is all you see
+  const k = G.bannerT == null ? 1 : Math.min(1, (G.t - G.bannerT) / 0.9);
+  const e = 1 - Math.pow(1 - k, 3);
+  const bg = G.imgs.pride, fr = G.imgs.portraitFrame;
+  drawBrickWall(c, BANNER.x, BANNER.y, BANNER.w, BANNER.h);
+  if (fr && fr.complete) {
+    c.save(); c.imageSmoothingEnabled = false; c.globalAlpha = e;
+    c.drawImage(fr, Math.round(BANNER.x + BANNER.w / 2 - fr.width / 2), 44);
+    c.restore();
+    if (F('pride.portrait') || k < 1) {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      const g = c.createRadialGradient(843, 120, 4, 843, 120, 70);
+      g.addColorStop(0, `rgba(220,170,255,${0.18 + 0.08 * Math.sin(t * 2)})`); g.addColorStop(1, 'rgba(160,80,255,0)');
+      c.fillStyle = g; c.fillRect(773, 50, 140, 140); c.restore();
+    }
+  }
+  // the banner itself, gathered to the right like a pulled curtain
+  if (bg && bg.complete) {
+    const sx = bg.naturalWidth / 960, sy = bg.naturalHeight / 540;
+    const wNow = BANNER.w * (1 - 0.72 * e);
+    const xNow = BANNER.x + BANNER.w - wNow + 14 * e;
+    c.save(); c.imageSmoothingEnabled = false;
+    c.drawImage(bg, BANNER.x * sx, BANNER.y * sy, BANNER.w * sx, BANNER.h * sy, xNow, BANNER.y, wNow, BANNER.h - 18 * e);
+    // folds
+    c.fillStyle = 'rgba(10,4,20,0.35)';
+    for (let i = 1; i < 4; i++) c.fillRect(Math.round(xNow + wNow * i / 4), BANNER.y, 2, BANNER.h - 18 * e);
+    // gold tie-back
+    if (e > 0.6) { c.fillStyle = '#e3bd63'; c.fillRect(Math.round(xNow - 2), 150, Math.round(wNow + 4), 4); c.fillStyle = '#9c7430'; c.fillRect(Math.round(xNow - 2), 153, Math.round(wNow + 4), 1); }
+    c.restore();
+  }
+}
+
 defineRoom({
   id: 'pride', name: 'Pride — The Hall of Vanity', img: 'pride',
   walk: [[395, 250], [575, 250], [590, 330], [660, 345], [690, 400], [860, 470], [870, 540], [95, 540], [105, 470], [275, 400], [305, 345], [380, 330]],
@@ -391,15 +443,8 @@ defineRoom({
     return PRIDE_STATUES.map(s => ({ y: s.y, draw: c => drawStatue(c, s.x, s.y, s.opts, F('pride.statue') && s.id === 'C') }));
   },
   draw(c, t) {
-    // the royal portrait hung in the eastern window
-    const x = 628, y = 50, w = 78, h = 104;
-    c.fillStyle = '#d2a94f'; c.fillRect(x - 6, y - 6, w + 12, h + 12);
-    c.fillStyle = '#6e4a1c'; c.fillRect(x - 2, y - 2, w + 4, h + 4);
-    const bg = c.createLinearGradient(0, y, 0, y + h); bg.addColorStop(0, '#3a1d63'); bg.addColorStop(1, '#170b2a');
-    c.fillStyle = bg; c.fillRect(x, y, w, h);
-    c.save(); c.translate(x + w / 2, y + h - 2); c.scale(0.95, 0.95);
-    drawEvelyn(c, 0, 0, 'down', 0, { crown: true, rose: 'right', noShadow: true });
-    c.restore();
+    // the royal portrait, hidden behind the eastern banner until it is pulled aside
+    drawPrideBanner(c, t);
     // the vanity glass (western window)
     if (F('pride.statue')) {
       c.save(); c.globalCompositeOperation = 'lighter';
@@ -412,10 +457,21 @@ defineRoom({
   },
   hotspots: [
     {
-      id: 'portrait', x: 667, y: 102, ix: 585, iy: 320, r: 62, label: 'Examine the portrait',
+      id: 'banner', x: BANNER.x + BANNER.w / 2, y: 150, ix: 800, iy: 478, ixs: [[612, 352]], r: 70,
+      label: 'Pull the banner aside', show: () => !F('pride.banner'),
+      async act() {
+        await say('*One royal banner hangs a little crooked, as if something behind it pushes it away from the wall.');
+        SFX.door(); setF('pride.banner'); G.bannerT = G.t;
+        await sleep(1100);
+        await say('*Evelyn draws the heavy banner aside. Behind it, a gilded portrait has been hidden against the stone.', 'Wait… Is that woman… me?');
+      }
+    },
+    {
+      id: 'portrait', x: BANNER.x + BANNER.w / 2, y: 120, ix: 800, iy: 478, ixs: [[612, 352]], r: 70,
+      label: 'Examine the portrait', show: () => F('pride.banner'),
       async act() {
         setF('pride.portrait');
-        await say('*A queen in violet sits upon this very throne. A golden crown rests on her head, a purple rose is held close to her heart, and she gazes straight out at the viewer — as though everyone should kneel.',
+        await say('*A queen in violet stares out of the gilded frame. A golden crown rests on her head, a purple rose is held close to her heart, and she gazes straight at the viewer — as though everyone should kneel.',
           'She looks so proud. And she has… my face.');
       }
     },
@@ -433,7 +489,7 @@ defineRoom({
           SFX.wrong();
           await say('*The rune grinds but stays cold.', F('pride.portrait')
             ? 'Wrong one. The portrait showed a crown, a rose… and a queen who faces those who kneel.'
-            : 'Nothing. Maybe the portrait on the wall can tell me which statue is the real queen.');
+            : 'Nothing. Maybe a portrait of the queen is hidden somewhere in this hall.');
         }
       }
     })),
@@ -494,13 +550,11 @@ defineRoom({
       }
     }
   ],
-  triggers: [
-    { id: 'portrait', x: 580, y: 325, r: 75, run: async () => { await say('Wait… Is that woman… me?'); } }
-  ],
+  triggers: [],
   async enter() {
     if (!F('pride.intro')) {
       setF('pride.intro');
-      await say('This room looks familiar… Have I been here before?', '*Three stone statues of the same crowned woman stand in the hall. A portrait hangs high on the eastern wall, and an empty throne waits at the top of the stairs.');
+      await say('This room looks familiar… Have I been here before?', '*Three stone statues of the same crowned woman stand in the hall. Royal banners hang from the walls — one of them slightly crooked — and an empty throne waits at the top of the stairs.');
     }
   }
 });
